@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Yates &amp; Mudge — Haute Horlogerie</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="navbar liquid-glass">
+    <div class="logo">YATES &amp; MUDGE</div>
+    <nav>
+      <a href="#experience">Mécanisme</a>
+      <a href="#catalogue">Collection</a>
+    </nav>
+  </header>
+
+  <section id="experience" class="scroll-section">
+    <div class="sticky-container">
+      <canvas id="watch-canvas" aria-label="Montre squelette en rotation, vue éclatée puis mouvement"></canvas>
+      <div class="load-bar" id="load-bar"></div>
+
+      <div class="caption on" data-a="0" data-b="0.1">
+        <h1>Précision Squelette</h1>
+        <p>Faites défiler pour explorer le calibre.</p>
+      </div>
+      <div class="caption" data-a="0.12" data-b="0.28">
+        <h2>Acier brossé, lunette octogonale.</h2>
+        <p>Huit vis apparentes, une finition qui accroche la lumière.</p>
+      </div>
+      <div class="caption" data-a="0.3" data-b="0.46">
+        <h2>Le mouvement, visible.</h2>
+        <p>Un fond transparent laisse voir le balancier et les rouages.</p>
+      </div>
+      <div class="caption" data-a="0.6" data-b="0.76">
+        <h2>Chaque pièce, à sa place.</h2>
+        <p>Le boîtier, le cadran et le calibre, assemblés un à un.</p>
+      </div>
+      <div class="caption" data-a="0.86" data-b="1.1">
+        <h2>Le cœur mécanique.</h2>
+        <p>Un calibre automatique à découvrir en détail.</p>
+        <a class="btn liquid-glass" href="#catalogue">Découvrir la collection</a>
+      </div>
+      <a class="skip liquid-glass" href="#catalogue">Passer à la collection</a>
+    </div>
+  </section>
+
+  <section id="catalogue" class="catalogue-section">
+    <h2>La Collection</h2>
+    <div class="product-grid">
+      <article class="product-card liquid-glass">
+        <img src="images/montre-1.webp" alt="Yates &amp; Mudge YM-01 Skeleton Steel" />
+        <h3>YM-01 Skeleton Steel</h3>
+        <p>Acier brossé • Calibre automatique</p>
+      </article>
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
