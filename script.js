@@ -11,9 +11,10 @@ const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 const imgs = new Array(N);
 const bgCache = {};
+const lumCache = {};
 let W = 0, H = 0, current = 0, target = 0, lastDrawn = -1, loaded = 0, next = 0;
 
-// Fond : couleur du coin de l'image (utile quand l'image ne couvre pas tout l'écran sur mobile)
+// Couleur du coin de l'image (fond) + luminosité, pour adapter la couleur des textes
 const probe = document.createElement("canvas");
 probe.width = probe.height = 1;
 const pctx = probe.getContext("2d", { willReadFrequently: true });
@@ -21,10 +22,11 @@ function bgOf(i) {
   if (bgCache[i]) return bgCache[i];
   pctx.drawImage(imgs[i], 2, 2, 1, 1, 0, 0, 1, 1);
   const d = pctx.getImageData(0, 0, 1, 1).data;
+  lumCache[i] = (0.299 * d[0] + 0.587 * d[1] + 0.114 * d[2]) / 255;
   return (bgCache[i] = `rgb(${d[0]},${d[1]},${d[2]})`);
 }
 
-// Chargement progressif : les images arrivent dans l'ordre, la page démarre dès la première
+// Chargement progressif
 function pump() {
   if (next >= N) return;
   const i = next++;
@@ -68,6 +70,8 @@ function draw(i) {
   ctx.fillStyle = bgOf(i);
   ctx.fillRect(0, 0, W, H);
   ctx.drawImage(im, (W - w) / 2, (H - h) / 2, w, h);
+  // Scène sombre : textes et boutons passent en blanc
+  document.body.classList.toggle("dark-scene", lumCache[i] < 0.5);
 }
 
 function progress() {
