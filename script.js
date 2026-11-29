@@ -1,6 +1,6 @@
-// 400 images : frames/f_001.webp à frames/f_400.webp
+// 400 images : f_001.webp à f_400.webp (à la racine du dépôt)
 const N = 400;
-const src = (i) => `frames/f_${String(i + 1).padStart(3, "0")}.webp`;
+const src = (i) => `f_${String(i + 1).padStart(3, "0")}.webp`;
 
 const section = document.getElementById("experience");
 const canvas = document.getElementById("watch-canvas");
@@ -31,8 +31,10 @@ function pump() {
   const im = new Image();
   im.onload = im.onerror = () => {
     imgs[i] = im.naturalWidth ? im : null;
-    bar.style.width = (++loaded / N) * 100 + "%";
-    if (loaded === N) bar.style.opacity = 0;
+    if (bar) {
+      bar.style.width = (++loaded / N) * 100 + "%";
+      if (loaded === N) bar.style.opacity = 0;
+    }
     pump();
   };
   im.src = src(i);
@@ -46,8 +48,10 @@ function nearest(i) {
 
 function resize() {
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
-  W = canvas.clientWidth; H = canvas.clientHeight;
-  canvas.width = W * dpr; canvas.height = H * dpr;
+  W = canvas.clientWidth;
+  H = canvas.clientHeight;
+  canvas.width = W * dpr;
+  canvas.height = H * dpr;
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   ctx.imageSmoothingQuality = "high";
   lastDrawn = -1;
@@ -56,16 +60,21 @@ function resize() {
 function draw(i) {
   const im = imgs[i];
   const landscape = W / H >= 1.2;
-  const s = landscape ? Math.max(W / im.naturalWidth, H / im.naturalHeight) : (W / im.naturalWidth) * 2.1;
-  const w = im.naturalWidth * s, h = im.naturalHeight * s;
+  const s = landscape
+    ? Math.max(W / im.naturalWidth, H / im.naturalHeight)
+    : (W / im.naturalWidth) * 2.1;
+  const w = im.naturalWidth * s;
+  const h = im.naturalHeight * s;
   ctx.fillStyle = bgOf(i);
   ctx.fillRect(0, 0, W, H);
   ctx.drawImage(im, (W - w) / 2, (H - h) / 2, w, h);
 }
 
 function progress() {
+  if (!section) return 0;
   const r = section.getBoundingClientRect();
   const max = section.offsetHeight - window.innerHeight;
+  if (max <= 0) return 0;
   return Math.min(Math.max(-r.top / max, 0), 1);
 }
 
@@ -74,7 +83,10 @@ function loop() {
   target = p * (N - 1);
   current += reduce ? target - current : (target - current) * 0.15;
   const i = nearest(Math.round(current));
-  if (i >= 0 && i !== lastDrawn) { draw(i); lastDrawn = i; }
+  if (i >= 0 && i !== lastDrawn) {
+    draw(i);
+    lastDrawn = i;
+  }
   captions.forEach((c) => c.classList.toggle("on", p >= +c.dataset.a && p < +c.dataset.b));
   requestAnimationFrame(loop);
 }
