@@ -7,7 +7,7 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <header class="navbar">
+  <header class="navbar liquid-glass">
     <div class="logo">YATES &amp; MUDGE</div>
     <nav>
       <a href="#experience">Modèle</a>
@@ -17,33 +17,35 @@
 
   <section id="experience" class="scroll-section">
     <div class="sticky-container">
+      <!-- Profondeur : YM à gauche, 01S à droite, derrière la montre -->
+      <div class="depth-word depth-left on" id="depth-left" aria-hidden="true">YM</div>
+      <div class="depth-word depth-right on" id="depth-right" aria-hidden="true">01S</div>
+
       <canvas id="watch-canvas" aria-label="Montre squelette Yates & Mudge YM 01S"></canvas>
       <div class="load-bar" id="load-bar"></div>
 
-      <!-- Titre géant en arrière-plan au début, comme FS 60P -->
-      <div class="hero-model on" id="hero-model" aria-hidden="true">YM 01S</div>
       <div class="model-tag on" id="model-tag">MODEL YM-01S</div>
 
-      <!-- Blocs gauche / droite au fil du défilement -->
-      <div class="caption side-left" data-a="0.06" data-b="0.24">
+      <!-- Textes purs à gauche et à droite au défilement (sans liquid glass) -->
+      <div class="caption side-left" data-a="0.08" data-b="0.26">
         <h2>Boîtier acier &amp; lunette octogonale.</h2>
-        <p>Lignes nettes, finition brossée et vis apparentes pensées pour accrocher la lumière au poignet.</p>
+        <p>Finition brossée et vis apparentes pensées pour capter la lumière au poignet.</p>
       </div>
 
-      <div class="caption side-right" data-a="0.26" data-b="0.46">
+      <div class="caption side-right" data-a="0.28" data-b="0.48">
         <h2>Architecture squelette lisible.</h2>
-        <p>Un cadran ajouré qui laisse apparaître les rouages et le mouvement sans alourdir la lecture de l'heure.</p>
+        <p>Un cadran ajouré qui révèle le mouvement tout en gardant une lecture claire.</p>
       </div>
 
-      <div class="caption side-left" data-a="0.48" data-b="0.72">
-        <h2>Proportions équilibrées.</h2>
-        <p>Un format polyvalent conçu pour passer du quotidien au soir avec naturel et sobriété.</p>
+      <div class="caption side-left" data-a="0.50" data-b="0.72">
+        <h2>Équilibre et présence.</h2>
+        <p>Des proportions maîtrisées pour un porté naturel du jour jusqu'au soir.</p>
       </div>
 
       <div class="caption side-right" data-a="0.74" data-b="1.05">
         <h2>YM 01S — 200 €</h2>
         <p>Acier inoxydable • Verre minéral trempé • Garantie 2 ans.</p>
-        <a class="btn liquid-glass" href="#catalogue">Voir le modèle</a>
+        <a class="btn liquid-glass" href="#catalogue">Découvrir le modèle</a>
       </div>
 
       <a class="skip" href="#catalogue">Collection →</a>
