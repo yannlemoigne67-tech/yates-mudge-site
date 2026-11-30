@@ -6,6 +6,8 @@ const section = document.getElementById("experience");
 const canvas = document.getElementById("watch-canvas");
 const ctx = canvas.getContext("2d");
 const bar = document.getElementById("load-bar");
+const heroModel = document.getElementById("hero-model");
+const modelTag = document.getElementById("model-tag");
 const captions = [...document.querySelectorAll(".caption")];
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -70,8 +72,7 @@ function draw(i) {
   ctx.fillStyle = bgOf(i);
   ctx.fillRect(0, 0, W, H);
   ctx.drawImage(im, (W - w) / 2, (H - h) / 2, w, h);
-  // Scène sombre : textes et boutons passent en blanc
-  document.body.classList.toggle("dark-scene", lumCache[i] < 0.5);
+  document.body.classList.toggle("dark-scene", lumCache[i] !== undefined && lumCache[i] < 0.35);
 }
 
 function progress() {
@@ -91,6 +92,8 @@ function loop() {
     draw(i);
     lastDrawn = i;
   }
+  if (heroModel) heroModel.classList.toggle("on", p < 0.08);
+  if (modelTag) modelTag.classList.toggle("on", p < 0.12);
   captions.forEach((c) => c.classList.toggle("on", p >= +c.dataset.a && p < +c.dataset.b));
   requestAnimationFrame(loop);
 }
