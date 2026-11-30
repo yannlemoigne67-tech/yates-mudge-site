@@ -3,45 +3,50 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Yates &amp; Mudge — Haute Horlogerie</title>
+  <title>Yates &amp; Mudge — YM 01S</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <header class="navbar liquid-glass">
+  <header class="navbar">
     <div class="logo">YATES &amp; MUDGE</div>
     <nav>
-      <a href="#experience">Mécanisme</a>
+      <a href="#experience">Modèle</a>
       <a href="#catalogue">Collection</a>
     </nav>
   </header>
 
   <section id="experience" class="scroll-section">
     <div class="sticky-container">
-      <canvas id="watch-canvas" aria-label="Montre squelette en rotation, vue éclatée puis mouvement"></canvas>
+      <canvas id="watch-canvas" aria-label="Montre squelette Yates & Mudge YM 01S"></canvas>
       <div class="load-bar" id="load-bar"></div>
 
-      <div class="caption on" data-a="0" data-b="0.1">
-        <h1>Précision Squelette</h1>
-        <p>Faites défiler pour explorer le calibre.</p>
+      <!-- Titre géant en arrière-plan au début, comme FS 60P -->
+      <div class="hero-model on" id="hero-model" aria-hidden="true">YM 01S</div>
+      <div class="model-tag on" id="model-tag">MODEL YM-01S</div>
+
+      <!-- Blocs gauche / droite au fil du défilement -->
+      <div class="caption side-left" data-a="0.06" data-b="0.24">
+        <h2>Boîtier acier &amp; lunette octogonale.</h2>
+        <p>Lignes nettes, finition brossée et vis apparentes pensées pour accrocher la lumière au poignet.</p>
       </div>
-      <div class="caption" data-a="0.12" data-b="0.28">
-        <h2>Acier brossé, lunette octogonale.</h2>
-        <p>Huit vis apparentes, une finition qui accroche la lumière.</p>
+
+      <div class="caption side-right" data-a="0.26" data-b="0.46">
+        <h2>Architecture squelette lisible.</h2>
+        <p>Un cadran ajouré qui laisse apparaître les rouages et le mouvement sans alourdir la lecture de l'heure.</p>
       </div>
-      <div class="caption" data-a="0.3" data-b="0.46">
-        <h2>Le mouvement, visible.</h2>
-        <p>Un fond transparent laisse voir le balancier et les rouages.</p>
+
+      <div class="caption side-left" data-a="0.48" data-b="0.72">
+        <h2>Proportions équilibrées.</h2>
+        <p>Un format polyvalent conçu pour passer du quotidien au soir avec naturel et sobriété.</p>
       </div>
-      <div class="caption" data-a="0.6" data-b="0.76">
-        <h2>Chaque pièce, à sa place.</h2>
-        <p>Le boîtier, le cadran et le calibre, assemblés un à un.</p>
+
+      <div class="caption side-right" data-a="0.74" data-b="1.05">
+        <h2>YM 01S — 200 €</h2>
+        <p>Acier inoxydable • Verre minéral trempé • Garantie 2 ans.</p>
+        <a class="btn liquid-glass" href="#catalogue">Voir le modèle</a>
       </div>
-      <div class="caption" data-a="0.86" data-b="1.1">
-        <h2>Le cœur mécanique.</h2>
-        <p>Un calibre automatique à découvrir en détail.</p>
-        <a class="btn liquid-glass" href="#catalogue">Découvrir la collection</a>
-      </div>
-      <a class="skip liquid-glass" href="#catalogue">Passer à la collection</a>
+
+      <a class="skip" href="#catalogue">Collection →</a>
     </div>
   </section>
 
@@ -49,9 +54,9 @@
     <h2>La Collection</h2>
     <div class="product-grid">
       <article class="product-card liquid-glass">
-        <img src="montre-1.webp" alt="Yates &amp; Mudge YM-01 Skeleton Steel" />
-        <h3>YM-01 Skeleton Steel</h3>
-        <p>Acier brossé • Calibre automatique</p>
+        <img src="montre-1.webp" alt="Yates &amp; Mudge YM 01S" />
+        <h3>YM 01S</h3>
+        <p>Acier brossé • Calibre automatique • 200 €</p>
       </article>
     </div>
   </section>
