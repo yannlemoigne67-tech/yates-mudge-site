@@ -2,67 +2,121 @@
 html { scroll-behavior: smooth; }
 
 body {
-  --ink: #16171a;
-  --ink-soft: rgba(22, 23, 26, 0.72);
-  --halo: 0 1px 18px rgba(255, 255, 255, 0.6);
+  --ink: #141518;
+  --ink-soft: rgba(20, 21, 24, 0.78);
+  --halo: 0 1px 12px rgba(255, 255, 255, 0.85), 0 0 28px rgba(255, 255, 255, 0.55);
   background: #0a0a0c;
   color: var(--ink);
   overflow-x: hidden;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
+
 body.dark-scene {
   --ink: #f5f5f7;
-  --ink-soft: rgba(245, 245, 247, 0.78);
-  --halo: 0 1px 20px rgba(0, 0, 0, 0.65);
+  --ink-soft: rgba(245, 245, 247, 0.82);
+  --halo: 0 2px 16px rgba(0, 0, 0, 0.75), 0 0 32px rgba(0, 0, 0, 0.45);
 }
 
-/* ---------- Liquid Glass transparent (barre, boutons) ---------- */
+/* ---------- Liquid Glass (barre, boutons, cartes) ---------- */
 .liquid-glass {
   position: relative;
   color: var(--ink);
-  background: linear-gradient(135deg, rgba(255,255,255,0.20), rgba(255,255,255,0.05));
-  backdrop-filter: blur(14px) saturate(180%);
-  -webkit-backdrop-filter: blur(14px) saturate(180%);
-  border: 1px solid rgba(255, 255, 255, 0.5);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.04));
+  backdrop-filter: blur(12px) saturate(165%);
+  -webkit-backdrop-filter: blur(12px) saturate(165%);
+  border: 1px solid rgba(255, 255, 255, 0.38);
   box-shadow:
-    0 8px 28px rgba(0, 0, 0, 0.14),
-    inset 0 1px 0 rgba(255, 255, 255, 0.75),
-    inset 0 -1px 0 rgba(255, 255, 255, 0.18);
-  transition: color 0.5s, background 0.3s, transform 0.3s;
+    0 8px 24px rgba(0, 0, 0, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  transition: color 0.45s, background 0.3s, transform 0.3s, border-color 0.3s;
 }
+
+body.dark-scene .liquid-glass {
+  border-color: rgba(255, 255, 255, 0.24);
+}
+
 .liquid-glass::before {
   content: "";
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  background: linear-gradient(180deg, rgba(255,255,255,0.35), rgba(255,255,255,0) 45%);
-  opacity: 0.45;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0) 45%);
+  opacity: 0.35;
   pointer-events: none;
 }
-a.liquid-glass:hover { background: linear-gradient(135deg, rgba(255,255,255,0.32), rgba(255,255,255,0.10)); transform: translateY(-1px); }
+
+a.liquid-glass:hover {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.26), rgba(255, 255, 255, 0.08));
+  transform: translateY(-1px);
+}
 
 /* ---------- Barre de navigation ---------- */
 .navbar {
   position: fixed;
-  top: calc(20px + env(safe-area-inset-top, 0px));
+  top: calc(16px + env(safe-area-inset-top, 0px));
   left: 50%;
   transform: translateX(-50%);
-  width: min(90%, 960px);
-  padding: 14px 28px;
+  width: min(88%, 880px);
+  padding: 10px 22px;
   border-radius: 999px;
   display: flex;
   justify-content: space-between;
   align-items: center;
   z-index: 100;
 }
-.navbar .logo { font-weight: 700; letter-spacing: 2px; font-size: 0.95rem; }
-.navbar a { color: var(--ink); text-decoration: none; margin-left: 24px; font-size: 0.9rem; opacity: 0.9; transition: color 0.5s; }
+
+.navbar .logo {
+  font-weight: 700;
+  letter-spacing: 2px;
+  font-size: 0.88rem;
+}
+
+.navbar a {
+  color: var(--ink);
+  text-decoration: none;
+  margin-left: 20px;
+  font-size: 0.86rem;
+  opacity: 0.92;
+  transition: color 0.45s, opacity 0.25s;
+}
+
+.navbar a:hover {
+  opacity: 1;
+}
 
 /* ---------- Section vidéo au scroll ---------- */
-.scroll-section { height: 900vh; position: relative; }  /* plus grand = plus lent */
-.sticky-container { position: sticky; top: 0; height: 100vh; height: 100svh; width: 100%; overflow: hidden; }
-#watch-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-.load-bar { position: absolute; left: 0; top: 0; height: 2px; width: 0; background: var(--ink); z-index: 5; transition: opacity 0.4s; }
+.scroll-section {
+  height: 900vh;
+  position: relative;
+}
+
+.sticky-container {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  width: 100%;
+  overflow: hidden;
+}
+
+#watch-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.load-bar {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 2px;
+  width: 0;
+  background: var(--ink);
+  z-index: 5;
+  transition: opacity 0.4s;
+}
 
 /* ---------- Textes sans bulle ---------- */
 .caption {
@@ -74,18 +128,30 @@ a.liquid-glass:hover { background: linear-gradient(135deg, rgba(255,255,255,0.32
   text-shadow: var(--halo);
   opacity: 0;
   transform: translateY(14px);
-  transition: opacity 0.6s, transform 0.6s, color 0.5s;
+  transition: opacity 0.6s, transform 0.6s, color 0.45s, text-shadow 0.45s;
   pointer-events: none;
 }
-.caption.on { opacity: 1; transform: none; pointer-events: auto; }
-.caption h1, .caption h2 {
+
+.caption.on {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+
+.caption h1,
+.caption h2 {
   font-size: clamp(1.6rem, 3.4vw, 2.8rem);
   font-weight: 600;
   line-height: 1.1;
   letter-spacing: -0.01em;
   margin-bottom: 0.5em;
 }
-.caption p { font-size: 1rem; line-height: 1.5; color: var(--ink-soft); }
+
+.caption p {
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
 
 .btn {
   display: inline-block;
@@ -97,6 +163,7 @@ a.liquid-glass:hover { background: linear-gradient(135deg, rgba(255,255,255,0.32
   font-size: 0.92rem;
   text-shadow: none;
 }
+
 .skip {
   position: absolute;
   right: clamp(16px, 4vw, 48px);
@@ -107,15 +174,70 @@ a.liquid-glass:hover { background: linear-gradient(135deg, rgba(255,255,255,0.32
   font-size: 0.8rem;
   z-index: 5;
 }
-.btn:focus-visible, .skip:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+.btn:focus-visible,
+.skip:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
 
 /* ---------- Catalogue ---------- */
-.catalogue-section { padding: 100px 6%; color: #f5f5f7; background: linear-gradient(180deg, #000 0%, #111216 100%); }
-.catalogue-section h2 { text-align: center; font-size: 2rem; margin-bottom: 48px; letter-spacing: 1px; }
-.product-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 28px; max-width: 1200px; margin: 0 auto; }
-.product-card { border-radius: 24px; padding: 20px; text-align: center; color: #f5f5f7; transition: transform 0.3s ease; }
-.product-card::before { display: none; }
-.product-card:hover { transform: translateY(-6px); }
-.product-card img { width: 100%; border-radius: 16px; margin-bottom: 16px; }
+.catalogue-section {
+  padding: 100px 6%;
+  color: #f5f5f7;
+  background: linear-gradient(180deg, #000 0%, #111216 100%);
+}
 
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .caption { transition: none; } }
+.catalogue-section h2 {
+  text-align: center;
+  font-size: 2rem;
+  margin-bottom: 48px;
+  letter-spacing: 1px;
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 28px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.product-card {
+  border-radius: 24px;
+  padding: 20px;
+  text-align: center;
+  color: #f5f5f7;
+  transition: transform 0.3s ease;
+}
+
+.product-card::before {
+  display: none;
+}
+
+.product-card:hover {
+  transform: translateY(-6px);
+}
+
+.product-card img {
+  width: 100%;
+  border-radius: 16px;
+  margin-bottom: 16px;
+}
+
+@media (max-width: 640px) {
+  .navbar {
+    width: min(92%, 520px);
+    padding: 8px 16px;
+  }
+
+  .navbar .logo {
+    font-size: 0.8rem;
+    letter-spacing: 1.4px;
+  }
+
+  .navbar a {
+    margin-left: 12px;
+    font-size: 0.8rem;
+  }
+}
