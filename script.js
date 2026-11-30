@@ -6,7 +6,8 @@ const section = document.getElementById("experience");
 const canvas = document.getElementById("watch-canvas");
 const ctx = canvas.getContext("2d");
 const bar = document.getElementById("load-bar");
-const heroModel = document.getElementById("hero-model");
+const depthLeft = document.getElementById("depth-left");
+const depthRight = document.getElementById("depth-right");
 const modelTag = document.getElementById("model-tag");
 const captions = [...document.querySelectorAll(".caption")];
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -16,19 +17,32 @@ const bgCache = {};
 const lumCache = {};
 let W = 0, H = 0, current = 0, target = 0, lastDrawn = -1, loaded = 0, next = 0;
 
-// Couleur du coin de l'image (fond) + luminosité, pour adapter la couleur des textes
+// Couleur du coin de l'image + luminosité moyenne sur une zone pour éviter un faux diagnostic
 const probe = document.createElement("canvas");
-probe.width = probe.height = 1;
+probe.width = probe.height = 8;
 const pctx = probe.getContext("2d", { willReadFrequently: true });
+
 function bgOf(i) {
   if (bgCache[i]) return bgCache[i];
-  pctx.drawImage(imgs[i], 2, 2, 1, 1, 0, 0, 1, 1);
-  const d = pctx.getImageData(0, 0, 1, 1).data;
-  lumCache[i] = (0.299 * d[0] + 0.587 * d[1] + 0.114 * d[2]) / 255;
-  return (bgCache[i] = `rgb(${d[0]},${d[1]},${d[2]})`);
+  pctx.drawImage(imgs[i], 2, 2, 8, 8, 0, 0, 8, 8);
+  const data = pctx.getImageData(0, 0, 8, 8).data;
+  let rSum = 0, gSum = 0, bSum = 0, lumSum = 0;
+  const count = data.length / 4;
+
+  for (let k = 0; k < data.length; k += 4) {
+    const r = data[k];
+    const g = data[k + 1];
+    const b = data[k + 2];
+    rSum += r;
+    gSum += g;
+    bSum += b;
+    lumSum += (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+  }
+
+  lumCache[i] = lumSum / count;
+  return (bgCache[i] = `rgb(${Math.round(rSum / count)},${Math.round(gSum / count)},${Math.round(bSum / count)})`);
 }
 
-// Chargement progressif
 function pump() {
   if (next >= N) return;
   const i = next++;
@@ -72,7 +86,9 @@ function draw(i) {
   ctx.fillStyle = bgOf(i);
   ctx.fillRect(0, 0, W, H);
   ctx.drawImage(im, (W - w) / 2, (H - h) / 2, w, h);
-  document.body.classList.toggle("dark-scene", lumCache[i] !== undefined && lumCache[i] < 0.35);
+
+  // Passe en mode sombre uniquement quand la scène est franchement sombre
+  document.body.classList.toggle("dark-scene", lumCache[i] < 0.28);
 }
 
 function progress() {
@@ -92,8 +108,12 @@ function loop() {
     draw(i);
     lastDrawn = i;
   }
-  if (heroModel) heroModel.classList.toggle("on", p < 0.08);
-  if (modelTag) modelTag.classList.toggle("on", p < 0.12);
+
+  const showDepth = p < 0.09;
+  if (depthLeft) depthLeft.classList.toggle("on", showDepth);
+  if (depthRight) depthRight.classList.toggle("on", showDepth);
+  if (modelTag) modelTag.classList.toggle("on", p < 0.14);
+
   captions.forEach((c) => c.classList.toggle("on", p >= +c.dataset.a && p < +c.dataset.b));
   requestAnimationFrame(loop);
 }
